@@ -78,7 +78,7 @@ export default class MyLeaves extends LightningElement {
     
     recordId = '';
     currentUserId = USERID;
-    rawWiredData = [];
+    rawWiredData
     leaveRequestObject = LEAVEREQUEST.objectApiName;
     myLeaves = [];
     myLeaveFields = myLeaveFields;
@@ -87,11 +87,12 @@ export default class MyLeaves extends LightningElement {
     
 
    @wire(getMyLeaves) 
-        wiredMyLeave({data,error}){
-          this.rawWiredData = data;
+        wiredMyLeave(result){
+          this.rawWiredData = result;
+          
            
-            if(data){
-                this.myLeaves = data.map((item)=>{
+            if(result.data){
+                this.myLeaves = result.data.map((item)=>{
                     return {...item,
                         cellClass:item.Status__c === 'Approved'
                             ? 'slds-text-color_success slds-text-align_center'
@@ -103,7 +104,7 @@ export default class MyLeaves extends LightningElement {
                 })
                  console.log("lavel", JSON.stringify(this.myLeaves));
             }
-            if(error){
+            if(result.error){
                 console.log("There was error fetching the data", error);
                 
             }
@@ -122,17 +123,17 @@ export default class MyLeaves extends LightningElement {
             
             this.showModal = false;
             this.showToast('Data saved successfully', 'succes', 'success','dismissable');
-            
-            this.myLeaves = this.myLeaves.map((row)=>{
-                if(row.Id === event.detail.Id){
-                   return {
-                        ...row,
-                        Status__c : 'Pending'
-                    }
+            refreshApex(this.rawWiredData)
+            // this.myLeaves = this.myLeaves.map((row)=>{
+            //     if(row.Id === event.detail.Id){
+            //        return {
+            //             ...row,
+            //             Status__c : 'Pending'
+            //         }
 
-                }
-                return row;
-            })
+            //     }
+            //     return row;
+            // })
         }
         newRequestHandler(){
             this.showModal = true;
