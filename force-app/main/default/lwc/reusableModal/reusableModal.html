@@ -1,0 +1,44 @@
+<template>
+     <template lwc:if={showModal}>
+
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+
+        <div class="slds-modal__container">
+
+            <!-- HEADER -->
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">{modelHeaderName}</h2>
+            </header>
+
+            <!-- BODY -->
+            <!-- <div class="slds-modal__content slds-p-around_medium">
+                <lightning-record-edit-form object-api-name={leaveRequestObject} 
+                record-id={recordId} 
+                onsuccess={recordEditSuccessHandler} 
+                onsubmit={onSubmitOfLeaveRecord}
+                lwc:ref="leaveRequestFrom">
+                    <lightning-input-field field-name={myLeaveFields.User.fieldName} value={currentUserId}></lightning-input-field>
+                    <lightning-input-field field-name={myLeaveFields.FromDate.fieldName}></lightning-input-field>
+                    <lightning-input-field field-name={myLeaveFields.ToDate.fieldName}></lightning-input-field>
+                    <lightning-input-field field-name={myLeaveFields.Reason.fieldName}></lightning-input-field>
+                   <div class="slds-m-top_medium ">
+                        <lightning-button label="Save" type="submit" variant="brand"></lightning-button>
+                        <lightning-button label="Close" onclick={closeModal}></lightning-button>
+                   </div>
+                </lightning-record-edit-form>
+                </div> -->
+            <div class="slds-modal__content slds-p-around_medium">
+                <slot></slot>
+            </div>
+            <!-- FOOTER -->
+            
+
+        </div>
+    </section>
+
+    <!-- BACKDROP (VERY IMPORTANT) -->
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>
+    
+</template>

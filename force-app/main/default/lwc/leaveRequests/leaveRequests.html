@@ -1,3 +1,30 @@
 <template>
-    This is leave request page
+    <lightning-card>
+         <template lwc:if={leaveRequest.length}>
+            <lightning-datatable key-field="Id" data={leaveRequest} columns={columns} onrowaction={rowActionHandler}></lightning-datatable>
+        </template>
+       
+        <template lwc:else>
+            <div class="slds-align_absolute-center slds-p-around_small slds-text-heading_medium">No Record Found</div>
+        </template>
+    </lightning-card>
+  
+    <c-reusable-modal show-modal={showModal}  model-header-name={modelHeaderName}>
+                <lightning-record-edit-form object-api-name={leaveRequestObject} 
+                record-id={recordId} 
+                onsuccess={recordEditSuccessHandler} 
+            
+                lwc:ref="leaveRequestFrom">
+                    <lightning-output-field field-name={myLeaveFields.User.fieldName} ></lightning-output-field>
+                    <lightning-output-field field-name={myLeaveFields.FromDate.fieldName}></lightning-output-field>
+                    <lightning-output-field field-name={myLeaveFields.ToDate.fieldName}></lightning-output-field>
+                    <lightning-output-field field-name={myLeaveFields.Reason.fieldName}></lightning-output-field>
+                    <lightning-input-field field-name={myLeaveFields.Status.fieldName}></lightning-input-field>
+                    <lightning-input-field field-name={myLeaveFields.ManagerComment.fieldName}></lightning-input-field>
+                   <div class="slds-m-top_medium ">
+                        <lightning-button label="Save" type="submit" variant="brand"></lightning-button>
+                        <lightning-button class="slds-m-left_small" label="Close" onclick={closeModal}></lightning-button>
+                   </div>
+                </lightning-record-edit-form>  
+    </c-reusable-modal>
 </template>

@@ -105,7 +105,7 @@ export default class MyLeaves extends LightningElement {
                  console.log("lavel", JSON.stringify(this.myLeaves));
             }
             if(result.error){
-                console.log("There was error fetching the data", error);
+                console.log("There was error fetching the data", result.error);
                 
             }
         }

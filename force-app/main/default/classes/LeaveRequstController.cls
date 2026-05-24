@@ -1,11 +1,12 @@
 public with sharing class LeaveRequstController {
     public static Id currentUserId = UserInfo.getUserId();
+    public static string  BASE_QUERY = 'SELECT Id,Name,From_Date__c,To_Date__c,Reason__c,Status__c,Manager_Comment__c,User__r.ManagerId,User__r.Name From LeaveRequest__c ';
     @AuraEnabled(cacheable=true)
     public static List<LeaveRequest__c> getMyLeaves(){
         try {
-            List<LeaveRequest__c> myLeaves=new List<LeaveRequest__c>();
-            myLeaves=[SELECT Id,Name,From_Date__c,To_Date__c,Reason__c,Status__c,Manager_Comment__c FROM LeaveRequest__c WHERE User__c=:currentUserId ORDER BY CreatedDate DESC];
-            return myLeaves;
+            
+            String myLeaves= BASE_QUERY +  ' WHERE User__c=:currentUserId ORDER BY CreatedDate DESC';
+            return Database.query(myLeaves);
         } catch (Exception e) {
             throw new AuraHandledException(e.getMessage());
         }
@@ -14,10 +15,10 @@ public with sharing class LeaveRequstController {
     @AuraEnabled(cacheable=true)
     public static List<LeaveRequest__c> getLeaveRequests(){
         try {
-            List<LeaveRequest__c> myLeaves=new List<LeaveRequest__c>();
-            myLeaves=[SELECT Id,Name,From_Date__c,To_Date__c,Reason__c,Status__c,Manager_Comment__c,User__r.ManagerId,User__r.Name FROM LeaveRequest__c
-            WHERE User__r.ManagerId=:currentUserId ORDER BY CreatedDate DESC];
-            return myLeaves;
+           
+            String myLeaves=BASE_QUERY + 
+            ' WHERE User__r.ManagerId=:currentUserId ORDER BY CreatedDate DESC';
+            return Database.query(myLeaves);
         } catch (Exception e) {
             throw new AuraHandledException(e.getMessage());
         }
